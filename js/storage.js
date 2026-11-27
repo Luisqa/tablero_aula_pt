@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Módulo de almacenamiento local y persistencia (LocalStorage + Export/Import)
 
 const StorageManager = {
@@ -81,6 +82,9 @@ const StorageManager = {
     const backup = {
       version: '2.0',
       source: 'ARASAAC / Aula PT',
+      author: 'Luisqa',
+      licenseCode: 'AGPL-3.0-or-later',
+      licenseContent: 'CC-BY-SA-4.0',
       exportDate: new Date().toISOString(),
       pictograms: this.loadPictograms(),
       students: this.loadStudents(),
@@ -92,6 +96,36 @@ const StorageManager = {
     const a = document.createElement('a');
     a.href = url;
     a.download = `Copia_Seguridad_Aula_PT_ARASAAC_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  },
+
+  // Exportar copia de seguridad ANONIMIZADA (sin nombres ni fotos personales)
+  exportAnonymousBackup() {
+    const students = this.loadStudents().map((s, index) => {
+      const cloned = JSON.parse(JSON.stringify(s));
+      cloned.name = `Alumno ${index + 1}`;
+      cloned.customPhoto = null; // Elimina fotos reales
+      return cloned;
+    });
+
+    const backup = {
+      version: '2.0-anonima',
+      source: 'ARASAAC / Aula PT (Modo Anonimizado)',
+      author: 'Luisqa',
+      licenseCode: 'AGPL-3.0-or-later',
+      licenseContent: 'CC-BY-SA-4.0',
+      exportDate: new Date().toISOString(),
+      pictograms: this.loadPictograms(),
+      students: students,
+      settings: this.loadSettings()
+    };
+    const jsonStr = JSON.stringify(backup, null, 2);
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Copia_Seguridad_ANONIMIZADA_Aula_PT_${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   },

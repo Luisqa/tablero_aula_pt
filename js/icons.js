@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Librería de pictogramas vectoriales SVG de alta definición (estilo SAAC / ARASAAC)
 // Completamente autocontenida y offline para pizarra digital interactiva
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // ====================================================================
 // TABLERO AULA PT - APLICACIÓN PRINCIPAL
 // Integrado con la API oficial y Catálogo de ARASAAC (https://beta.arasaac.org)
@@ -237,6 +238,18 @@ function setupEventListeners() {
     showToast('💾 Copia de seguridad descargada con éxito');
   });
 
+  document.getElementById('btn-export-anon-backup').addEventListener('click', () => {
+    StorageManager.exportAnonymousBackup();
+    showToast('🔒 Copia de seguridad ANONIMIZADA descargada con éxito');
+  });
+
+  // Atajo de accesibilidad por teclado: Escape para cerrar modales
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+    }
+  });
+
   document.getElementById('backup-file-input').addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -351,6 +364,17 @@ function renderPictograms() {
     card.dataset.id = picto.id;
     card.dataset.category = picto.category;
     card.title = picto.title;
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Pictograma: ${picto.title}`);
+
+    // Soporte de interacción por teclado (Enter / Espacio)
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
 
     // Obtener imagen oficial de ARASAAC con fallback a SVG
     const imgHtml = getIconHtml(picto.iconId, picto.customImage, picto.arasaacId);
@@ -497,6 +521,16 @@ function renderStudentsSidebar() {
     const card = document.createElement('div');
     card.className = `student-card ${isAllDone ? 'all-completed' : ''}`;
     card.dataset.id = student.id;
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Horario de ${student.name}: ${completedTasks} de ${totalTasks} tareas completadas`);
+
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
 
     // Avatar: foto personalizada o svg
     let avatarHtml = '';
@@ -569,6 +603,16 @@ function renderStudentScheduleList(student) {
   student.schedule.forEach((task, index) => {
     const taskCard = document.createElement('div');
     taskCard.className = `schedule-task-card ${task.completed ? 'is-completed' : ''}`;
+    taskCard.setAttribute('tabindex', '0');
+    taskCard.setAttribute('role', 'button');
+    taskCard.setAttribute('aria-label', `Tarea ${task.time || index + 1}: ${task.title}. Estado: ${task.completed ? 'completada' : 'pendiente'}`);
+
+    taskCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        taskCard.click();
+      }
+    });
     
     // Obtener imagen de ARASAAC para la tarea
     const pictoHtml = getIconHtml(task.iconId, null, task.arasaacId);

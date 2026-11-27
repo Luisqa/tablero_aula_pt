@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
 /* ====================================================================
    AULA PT - SISTEMA DE COMUNICACIÓN AUMENTATIVA Y HORARIOS INTERACTIVOS
    Diseñado específicamente para Pizarra Digital Interactiva y Alumnos TEA
@@ -1335,4 +1336,65 @@ body {
 .toast-msg.show {
   transform: translateX(-50%) translateY(0);
   opacity: 1;
+}
+
+/* ================= ACCESIBILIDAD TECLADO Y FOCO VISIBLE (WCAG 2.1 AA) ================= */
+:focus-visible {
+  outline: 3.5px solid #2563EB !important;
+  outline-offset: 2px !important;
+}
+
+.picto-card:focus-visible,
+.student-card:focus-visible,
+.schedule-task-card:focus-visible,
+.strip-item:focus-visible,
+.arasaac-result-card:focus-visible {
+  outline: 3.5px solid #2563EB !important;
+  outline-offset: 3px !important;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25) !important;
+}
+
+/* ================= FOOTER DE AUTORÍA Y LICENCIAS (VIBE CODING RESPONSABLE) ================= */
+.app-footer {
+  height: 32px;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 11px;
+  color: #64748B;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.app-footer a {
+  color: #0284C7;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.app-footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-badge {
+  background: #F1F5F9;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
 }

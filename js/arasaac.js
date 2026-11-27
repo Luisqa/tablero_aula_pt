@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // ====================================================================
 // SERVICIO DE INTEGRACIÓN CON ARASAAC (https://beta.arasaac.org)
 // Conexión directa a la API oficial abierta de ARASAAC y CDN static

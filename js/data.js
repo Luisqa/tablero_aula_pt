@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Datos por defecto para el Aula de PT (Pedagogía Terapéutica)
 // Vinculados con los identificadores oficiales del catálogo ARASAAC (https://beta.arasaac.org)
 

@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -125,6 +126,22 @@
     </aside>
 
   </main>
+
+  <!-- ================= PIE DE PÁGINA (VIBE CODING RESPONSABLE) ================= -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-left">
+      <span><strong>Tablero Aula PT</strong> • Autoría: <strong>Luisqa</strong> (<a href="https://github.com/Luisqa/tablero_aula_pt" target="_blank" rel="noopener noreferrer">@Luisqa</a>)</span>
+      <span>•</span>
+      <span>Código: <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU AGPL v3</a></span>
+      <span>•</span>
+      <span>Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></span>
+      <span>•</span>
+      <span>Pictogramas: <a href="https://beta.arasaac.org" target="_blank" rel="noopener noreferrer">ARASAAC (CC BY-NC-SA)</a></span>
+    </div>
+    <div class="footer-right">
+      <span class="footer-badge" title="Declaración de uso responsable de Inteligencia Artificial">🤖 Desarrollado con asistencia de IA (Gemini / Antigravity, Nov. 2026) • Verificado por el docente</span>
+    </div>
+  </footer>
 
   <!-- ================= MODAL: HORARIO CHECKLIST DEL ALUMNO ================= -->
   <div id="modal-schedule" class="modal-overlay">
@@ -362,15 +379,25 @@
           <p style="font-size: 13px; color: #64748B; margin-bottom: 12px;">
             Guarda en un archivo todos tus pictogramas de ARASAAC personalizados, fotos y horarios de los 6 alumnos para no perderlos nunca o usarlos en otra pizarra digital.
           </p>
-          <div style="display: flex; gap: 10px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <button id="btn-export-backup" class="btn-schedule-action primary">
-              📥 Descargar Copia
+              📥 Descargar Copia Completa
+            </button>
+            <button id="btn-export-anon-backup" class="btn-schedule-action" style="border-color: #38BDF8; color: #0284C7;" title="Exporta el tablero sustituyendo nombres y fotos de alumnos por identificadores neutrales">
+              🔒 Descargar Copia Anónima (sin datos personales)
             </button>
             <label class="btn-schedule-action" style="cursor: pointer;">
               📤 Restaurar Copia
               <input type="file" id="backup-file-input" accept=".json" style="display: none;">
             </label>
           </div>
+        </div>
+
+        <div style="border-top: 2px solid #E2E8F0; padding-top: 14px; margin-bottom: 16px;">
+          <h3 style="font-size: 14px; font-weight: 800; color: #0F172A; margin-bottom: 6px;">🛡️ Privacidad y Protección de Datos (Vibe Responsable)</h3>
+          <p style="font-size: 12px; color: #64748B; line-height: 1.4;">
+            Esta aplicación funciona <strong>exclusivamente en local dentro de tu navegador</strong>. No contiene cookies ni analítica, y nunca envía datos, fotos ni horarios de los alumnos a ningún servidor externo. La opción de <em>Copia Anónima</em> permite compartir la estructura del aula reemplazando nombres por «Alumno 1..6» y retirando fotos personales.
+          </p>
         </div>
 
         <div style="border-top: 2px solid #E2E8F0; padding-top: 16px; margin-bottom: 20px;">

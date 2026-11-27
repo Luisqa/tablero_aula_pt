@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Módulo de Audio y Síntesis de Voz (Web Speech API + Web Audio API)
 
 const AudioManager = {
