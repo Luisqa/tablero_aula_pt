@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tablero SAAC y Agendas Visuales • Aula PT (ARASAAC)</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <!-- ================= HEADER SUPERIOR ================= -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="app-logo">🧩</div>
+      <div class="brand-text">
+        <h1>Tablero Aula PT</h1>
+        <span>Comunicación SAAC • <strong class="arasaac-tag">ARASAAC</strong></span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <!-- Buscador Oficial ARASAAC -->
+      <button id="btn-open-arasaac-global" class="btn-header arasaac" title="Buscar en todo el catálogo de ARASAAC">
+        <span class="icon">🔎</span>
+        <span class="btn-text">Catálogo ARASAAC</span>
+      </button>
+
+      <!-- Alternar Síntesis de voz -->
+      <button id="btn-toggle-speech" class="btn-header" title="Activar/Desactivar voz">
+        <span class="icon">🔊</span>
+        <span class="btn-text">Voz: Activada</span>
+      </button>
+
+      <!-- Modo Edición Docente -->
+      <button id="btn-toggle-edit" class="btn-header" title="Modo edición para añadir y reorganizar">
+        <span class="icon">✏️</span>
+        <span class="btn-text">Modo Edición</span>
+      </button>
+
+      <!-- Botón Opciones / Copia de seguridad -->
+      <button id="btn-open-settings" class="btn-header icon-only" title="Ajustes y Copia de Seguridad">
+        ⚙️
+      </button>
+
+      <!-- Pantalla Completa para Pizarra Digital -->
+      <button id="btn-fullscreen" class="btn-header icon-only" title="Pantalla completa para pizarra digital">
+        ⛶
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= CONTENEDOR PRINCIPAL ================= -->
+  <main class="app-main">
+
+    <!-- SECCIÓN IZQUIERDA Y CENTRAL: TABLERO DE COMUNICACIÓN -->
+    <section class="board-section">
+      
+      <!-- Tira de Frase / Comunicación -->
+      <div class="sentence-strip-container">
+        <div class="strip-label">Tira de frase</div>
+        <div id="sentence-strip" class="strip-cards">
+          <div class="strip-empty-hint">
+            <span>👆 Pulsa sobre los pictogramas para formar una frase o reproducir su sonido</span>
+          </div>
+        </div>
+        <div class="strip-actions">
+          <button id="btn-speak-strip" class="btn-speak" title="Reproducir frase">
+            <span>🔊</span> Hablar frase
+          </button>
+          <button id="btn-clear-strip" class="btn-clear-strip" title="Borrar frase">
+            <span>🧹</span> Borrar
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros de Categorías -->
+      <div class="categories-bar">
+        <button class="cat-btn" data-cat="todas">
+          <span>⭐</span> Todos
+        </button>
+        <button class="cat-btn active" data-cat="rutinas">
+          <span>⏰</span> Rutinas
+        </button>
+        <button class="cat-btn" data-cat="emociones">
+          <span>😊</span> Emociones
+        </button>
+        <button class="cat-btn" data-cat="necesidades">
+          <span>🚾</span> Necesidades físicas
+        </button>
+        <button class="cat-btn" data-cat="comunicacion">
+          <span>💬</span> Comunicación
+        </button>
+        
+        <button id="btn-add-picto-main" class="btn-add-picto" title="Añadir nuevo pictograma de ARASAAC">
+          <span>➕</span> Añadir pictograma
+        </button>
+      </div>
+
+      <!-- Rejilla Táctil de Pictogramas -->
+      <div class="pictograms-wrapper">
+        <div id="pictograms-grid" class="pictograms-grid">
+          <!-- Renderizado dinámicamente con JavaScript -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECCIÓN DERECHA: LOS 6 ALUMNOS (FIJO, VISIBLE SIN SCROLL) -->
+    <aside class="students-sidebar">
+      <div class="students-sidebar-header">
+        <div class="sidebar-title">
+          <span>👥</span>
+          <h2>Alumnos / Horarios</h2>
+          <span class="students-count-badge">6</span>
+        </div>
+        <button id="btn-reset-all-schedules" class="btn-reset-day" title="Reiniciar todas las checklists para un nuevo día">
+          🔄 Nuevo día
+        </button>
+      </div>
+
+      <!-- Los 6 Alumnos exactamente distribuidos en la altura total -->
+      <div id="students-container" class="students-container">
+        <!-- Renderizado dinámicamente con JavaScript -->
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ================= MODAL: HORARIO CHECKLIST DEL ALUMNO ================= -->
+  <div id="modal-schedule" class="modal-overlay">
+    <div class="modal-container">
+      
+      <div class="schedule-modal-header">
+        <div class="student-modal-badge">
+          <div id="modal-student-avatar" class="student-modal-avatar"></div>
+          <div class="student-modal-title">
+            <h2 id="modal-student-name">Horario de Lucas</h2>
+            <p>Toca cada tarea para marcarla como completada</p>
+          </div>
+        </div>
+        <button id="btn-close-schedule-modal" class="btn-close-modal" title="Cerrar horario">✕</button>
+      </div>
+
+      <!-- Barra de progreso visual del alumno -->
+      <div class="schedule-progress-container">
+        <div class="schedule-progress-bar-wrap">
+          <div id="modal-schedule-progress-fill" class="schedule-progress-fill" style="width: 0%;"></div>
+        </div>
+        <span id="modal-schedule-progress-text" class="schedule-progress-status">0 de 7 completadas</span>
+      </div>
+
+      <!-- Lista interactiva de tareas tipo checklist -->
+      <div id="modal-schedule-list" class="schedule-items-list">
+        <!-- Las tareas se renderizan aquí dinámicamente -->
+      </div>
+
+      <div class="schedule-modal-footer">
+        <button id="btn-reset-student-schedule" class="btn-schedule-action">
+          <span>🔄</span> Reiniciar tareas de hoy
+        </button>
+        <button id="btn-edit-student-schedule" class="btn-schedule-action primary">
+          <span>✏️</span> Personalizar alumno y horario
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL: AÑADIR / EDITAR PICTOGRAMA CON ARASAAC ================= -->
+  <div id="modal-picto-form" class="modal-overlay">
+    <div class="modal-container" style="max-width: 640px;">
+      
+      <div class="schedule-modal-header">
+        <h2 id="picto-form-title" style="font-size: 19px; font-weight: 800;">Añadir Pictograma</h2>
+        <button id="btn-close-picto-modal" class="btn-close-modal">✕</button>
+      </div>
+
+      <div style="padding: 20px 24px; overflow-y: auto; max-height: 70vh;">
+        
+        <!-- BUSCADOR DIRECTO EN ARASAAC -->
+        <div class="arasaac-box-container">
+          <div class="arasaac-box-header">
+            <span>🔎 Buscar en el catálogo oficial de ARASAAC:</span>
+            <a href="https://beta.arasaac.org/pictograms/search" target="_blank" rel="noopener noreferrer" class="arasaac-link-external" title="Abrir web oficial de búsqueda de ARASAAC">
+              beta.arasaac.org ↗
+            </a>
+          </div>
+          <div class="arasaac-search-input-wrap">
+            <input type="text" id="picto-arasaac-search-input" class="arasaac-search-input" placeholder="Escribe para buscar (ej: patio, merienda, pintura, tableta, autobus)...">
+            <button type="button" id="btn-do-arasaac-search" class="btn-arasaac-search">Buscar</button>
+          </div>
+          <!-- Contenedor de resultados ARASAAC -->
+          <div id="picto-arasaac-results" class="arasaac-results-grid">
+            <div class="arasaac-empty-text">Escribe una palabra y pulsa "Buscar" o selecciona abajo</div>
+          </div>
+        </div>
+
+        <div class="edit-form-group">
+          <label for="picto-input-title">Texto del pictograma:</label>
+          <input type="text" id="picto-input-title" class="edit-input" placeholder="Ej: Pintar, Ir al parque, Plastilina...">
+        </div>
+
+        <div class="edit-form-group">
+          <label for="picto-input-speak">Texto que pronunciará la voz:</label>
+          <input type="text" id="picto-input-speak" class="edit-input" placeholder="Ej: Quiero jugar con plastilina">
+        </div>
+
+        <div class="edit-form-group">
+          <label for="picto-input-cat">Categoría:</label>
+          <select id="picto-input-cat" class="edit-select">
+            <option value="rutinas">Rutinas (Naranja)</option>
+            <option value="emociones">Emociones (Azul)</option>
+            <option value="necesidades">Necesidades físicas (Verde)</option>
+            <option value="comunicacion">Comunicación (Morado)</option>
+          </select>
+        </div>
+
+        <!-- Vista previa y opciones alternativas -->
+        <div class="edit-form-group">
+          <label>Pictograma seleccionado:</label>
+          <div class="image-upload-preview" id="picto-preview-container">
+            <div class="preview-box" id="picto-preview-box"></div>
+            <div>
+              <div id="picto-preview-info" style="font-size: 13px; font-weight: 700; color: #1E293B;">Seleccionado de ARASAAC</div>
+              <div style="font-size: 11px; color: #64748B;">Puedes cambiarlo buscando arriba o subiendo una imagen propia</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px; display: flex; gap: 10px; align-items: center;">
+            <label class="btn-header" style="cursor: pointer; font-size: 12px; padding: 6px 12px;">
+              📁 Subir imagen propia del ordenador
+              <input type="file" id="picto-file-input" accept="image/*" style="display: none;">
+            </label>
+            <span style="font-size: 12px; color: #64748B;">o ID ARASAAC:</span>
+            <input type="text" id="picto-input-arasaac-id" placeholder="ej: 32446" class="edit-input" style="width: 100px; padding: 4px 8px; font-size: 13px;">
+            <button type="button" id="btn-load-arasaac-id" class="btn-schedule-action" style="padding: 4px 10px; font-size: 12px;">Cargar ID</button>
+          </div>
+        </div>
+
+        <div class="arasaac-attribution-text">
+          Pictogramas originales creados por Sergio Palao para <a href="https://beta.arasaac.org" target="_blank">ARASAAC</a> (Gobierno de Aragón). Licencia CC (BY-NC-SA).
+        </div>
+
+      </div>
+
+      <div class="schedule-modal-footer">
+        <button id="btn-cancel-picto" class="btn-schedule-action">Cancelar</button>
+        <button id="btn-save-picto" class="btn-schedule-action primary">Guardar Pictograma</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CATÁLOGO / EXPLORADOR COMPLETO ARASAAC ================= -->
+  <div id="modal-arasaac-explorer" class="modal-overlay">
+    <div class="modal-container" style="max-width: 820px;">
+      
+      <div class="schedule-modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 24px;">🔎</span>
+          <div>
+            <h2 style="font-size: 19px; font-weight: 800; color: #0369A1;">Catálogo de Pictogramas ARASAAC</h2>
+            <p style="font-size: 12px; color: #64748B;">Busca entre más de 15.000 pictogramas oficiales y añádelos al aula</p>
+          </div>
+        </div>
+        <button id="btn-close-arasaac-explorer" class="btn-close-modal">✕</button>
+      </div>
+
+      <div style="padding: 18px 24px; overflow-y: auto; max-height: 70vh;">
+        
+        <div class="arasaac-search-input-wrap" style="margin-bottom: 12px;">
+          <input type="text" id="arasaac-explorer-input" class="arasaac-search-input" placeholder="Buscar pictograma en ARASAAC (ej: saltar, patio, tablet, manzana, autobus, juego)...">
+          <button type="button" id="btn-do-arasaac-explorer-search" class="btn-arasaac-search">Buscar en ARASAAC</button>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span id="arasaac-explorer-status" style="font-size: 13px; font-weight: 700; color: #475569;">Escribe para buscar</span>
+          <a href="https://beta.arasaac.org/pictograms/search" target="_blank" rel="noopener noreferrer" class="arasaac-link-external">
+            🌐 Abrir buscador oficial en beta.arasaac.org ↗
+          </a>
+        </div>
+
+        <!-- Rejilla de resultados del explorador -->
+        <div id="arasaac-explorer-results" class="arasaac-results-grid" style="max-height: 380px; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; padding: 10px;">
+          <div class="arasaac-empty-text">Escribe cualquier palabra arriba para consultar el catálogo de ARASAAC en directo</div>
+        </div>
+
+        <div class="arasaac-attribution-text">
+          Autor de los pictogramas: Sergio Palao. Origen: <a href="https://beta.arasaac.org" target="_blank">ARASAAC (beta.arasaac.org)</a>. Licencia: Creative Commons BY-NC-SA. Propiedad: Gobierno de Aragón (España).
+        </div>
+
+      </div>
+
+      <div class="schedule-modal-footer">
+        <button id="btn-close-arasaac-explorer-foot" class="btn-schedule-action" style="margin-left: auto;">Cerrar</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL: EDITAR ALUMNO Y HORARIO ================= -->
+  <div id="modal-student-edit" class="modal-overlay">
+    <div class="modal-container" style="max-width: 720px;">
+      
+      <div class="schedule-modal-header">
+        <h2 style="font-size: 19px; font-weight: 800;">Personalizar Alumno y Horario</h2>
+        <button id="btn-close-student-edit-modal" class="btn-close-modal">✕</button>
+      </div>
+
+      <div style="padding: 20px 24px; overflow-y: auto; max-height: 65vh;">
+        
+        <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 20px;">
+          <div class="student-avatar-wrapper" style="width: 72px; height: 72px;" id="student-edit-avatar-preview"></div>
+          <div style="flex: 1;">
+            <div class="edit-form-group" style="margin-bottom: 6px;">
+              <label for="student-edit-name">Nombre del alumno/a:</label>
+              <input type="text" id="student-edit-name" class="edit-input" placeholder="Nombre">
+            </div>
+            <label class="btn-header" style="cursor: pointer; display: inline-flex; font-size: 12px; padding: 6px 12px;">
+              📷 Cambiar foto del alumno
+              <input type="file" id="student-photo-file-input" accept="image/*" style="display: none;">
+            </label>
+          </div>
+        </div>
+
+        <div style="border-top: 2px solid #E2E8F0; padding-top: 14px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <h3 style="font-size: 16px; font-weight: 800; color: #1E293B;">Tareas de su Horario (ARASAAC)</h3>
+            <button id="btn-add-task-to-student" class="btn-schedule-action" style="padding: 6px 12px; font-size: 12px;">
+              ➕ Añadir tarea al horario
+            </button>
+          </div>
+
+          <div id="student-edit-tasks-list" style="display: flex; flex-direction: column; gap: 10px;">
+            <!-- Lista editable de tareas del alumno -->
+          </div>
+        </div>
+
+      </div>
+
+      <div class="schedule-modal-footer">
+        <button id="btn-cancel-student-edit" class="btn-schedule-action">Cancelar</button>
+        <button id="btn-save-student-edit" class="btn-schedule-action primary">Guardar Cambios</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL: AJUSTES Y COPIA DE SEGURIDAD ================= -->
+  <div id="modal-settings" class="modal-overlay">
+    <div class="modal-container" style="max-width: 580px;">
+      
+      <div class="schedule-modal-header">
+        <h2 style="font-size: 19px; font-weight: 800;">Ajustes y Copia de Seguridad</h2>
+        <button id="btn-close-settings-modal" class="btn-close-modal">✕</button>
+      </div>
+
+      <div style="padding: 20px 24px; overflow-y: auto;">
+        
+        <div style="margin-bottom: 20px;">
+          <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 8px;">💾 Copia de Seguridad</h3>
+          <p style="font-size: 13px; color: #64748B; margin-bottom: 12px;">
+            Guarda en un archivo todos tus pictogramas de ARASAAC personalizados, fotos y horarios de los 6 alumnos para no perderlos nunca o usarlos en otra pizarra digital.
+          </p>
+          <div style="display: flex; gap: 10px;">
+            <button id="btn-export-backup" class="btn-schedule-action primary">
+              📥 Descargar Copia
+            </button>
+            <label class="btn-schedule-action" style="cursor: pointer;">
+              📤 Restaurar Copia
+              <input type="file" id="backup-file-input" accept=".json" style="display: none;">
+            </label>
+          </div>
+        </div>
+
+        <div style="border-top: 2px solid #E2E8F0; padding-top: 16px; margin-bottom: 20px;">
+          <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 8px;">🔊 Ajustes de Voz y Sonido</h3>
+          <div class="edit-form-group">
+            <label for="range-speech-rate">Velocidad de pronunciación (pausada para alumnos con TEA):</label>
+            <input type="range" id="range-speech-rate" min="0.6" max="1.3" step="0.05" value="0.9" style="width: 100%;">
+          </div>
+        </div>
+
+        <div style="border-top: 2px solid #E2E8F0; padding-top: 16px; margin-bottom: 20px;">
+          <h3 style="font-size: 15px; font-weight: 800; color: #DC2626; margin-bottom: 8px;">⚠️ Restablecer valores de fábrica</h3>
+          <p style="font-size: 13px; color: #64748B; margin-bottom: 10px;">
+            Restaura los 6 alumnos, horarios y pictogramas de ARASAAC iniciales predeterminados.
+          </p>
+          <button id="btn-reset-factory" class="btn-schedule-action" style="color: #DC2626; border-color: #FCA5A5;">
+            🔄 Restaurar todo a valores de fábrica
+          </button>
+        </div>
+
+        <div class="arasaac-attribution-text">
+          <strong>Créditos y Licencia:</strong> Los símbolos pictográficos utilizados en esta aplicación son propiedad del Gobierno de Aragón y han sido creados por Sergio Palao para <a href="https://beta.arasaac.org" target="_blank">ARASAAC (beta.arasaac.org)</a>, que los distribuye bajo Licencia Creative Commons (BY-NC-SA).
+        </div>
+
+      </div>
+
+      <div class="schedule-modal-footer">
+        <button id="btn-save-settings" class="btn-schedule-action primary" style="width: 100%; justify-content: center;">
+          Aceptar y Cerrar
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Canvas para animación de confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Notificación Toast -->
+  <div id="toast" class="toast-msg"></div>
+
+  <!-- Scripts -->
+  <script src="js/icons.js"></script>
+  <script src="js/arasaac.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
